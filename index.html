@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Her Universe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor"></div>
+    <div class="cursor-blur"></div>
+
+    <!-- STARS -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <!-- FLOATING NOTES -->
+    <div class="floating-notes">
+        <span>you felt like home</span>
+        <span>my favorite notification</span>
+        <span>cinematic.</span>
+        <span>the prettiest chaos</span>
+        <span>you changed everything</span>
+        <span>moon coded</span>
+        <span>i still smile at our chats</span>
+        <span>you are art</span>
+    </div>
+
+    <!-- GLOW BLOBS -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <!-- MUSIC BUTTON -->
+    <div class="music-player" id="musicToggle">♫</div>
+
+    <audio id="bgMusic" loop>
+        <source src="{{ url_for('static', filename='music/song.mp3') }}" type="audio/mp3">
+    </audio>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <h1 class="loader-text">Loading Her Universe...</h1>
+    </div>
+
+    <!-- PARTICLES -->
+    <div id="particles-js"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="{{ url_for('static', filename='photos/her1.jpg') }}" class="bg">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>You Became My Favorite Story</h1>
+            <p>Welcome to your universe.</p>
+            <button id="enterBtn">Enter</button>
+        </div>
+    </section>
+
+    <!-- TYPING SECTION -->
+    <section class="typing-section">
+        <div class="typing-container">
+            <h1 class="typing-text"></h1>
+        </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="memories">
+        <h1 class="memories-title">Moments That Stayed Forever</h1>
+        <div class="cards">
+            <div class="card hidden">
+                <img src="{{ url_for('static', filename='photos/her1.jpg') }}">
+                <h2>The Smile</h2>
+                <p>Some smiles become memories forever.</p>
+            </div>
+            <div class="card hidden">
+                <img src="{{ url_for('static', filename='photos/her2.jpg') }}">
+                <h2>The Chaos</h2>
+                <p>You made ordinary days feel cinematic.</p>
+            </div>
+            <div class="card hidden">
+                <img src="{{ url_for('static', filename='photos/her3.jpg') }}">
+                <h2>The Story</h2>
+                <p>Every moment with you became art.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+        <h1 class="timeline-title">The Timeline Of Us</h1>
+        <div class="timeline">
+            <div class="timeline-item left hidden">
+                <div class="timeline-content">
+                    <img src="{{ url_for('static', filename='photos/her7.jpg') }}">
+                    <h2>The Beginning</h2>
+                    <p>The first conversation that changed everything.</p>
+                </div>
+            </div>
+            <div class="timeline-item right hidden">
+                <div class="timeline-content">
+                    <img src="{{ url_for('static', filename='photos/her8.jpg') }}">
+                    <h2>The Laughs</h2>
+                    <p>The moments that replay in your mind randomly.</p>
+                </div>
+            </div>
+            <div class="timeline-item left hidden">
+                <div class="timeline-content">
+                    <img src="{{ url_for('static', filename='photos/her9.jpg') }}">
+                    <h2>The Chaos</h2>
+                    <p>Somehow even chaos felt beautiful with you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <h1 class="gallery-title">Fragments Of You</h1>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="{{ url_for('static', filename='photos/her1.jpg') }}"></div>
+            <div class="gallery-item tall"><img src="{{ url_for('static', filename='photos/her2.jpg') }}"></div>
+            <div class="gallery-item wide"><img src="{{ url_for('static', filename='photos/her3.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='photos/her4.jpg') }}"></div>
+            <div class="gallery-item tall"><img src="{{ url_for('static', filename='photos/her5.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='photos/her9.jpg') }}"></div>
+            <div class="gallery-item wide"><img src="{{ url_for('static', filename='photos/her10.jpg') }}"></div>
+            <div class="gallery-item"><img src="{{ url_for('static', filename='photos/her11.jpg') }}"></div>
+            <div class="gallery-item tall"><img src="{{ url_for('static', filename='photos/her12.jpg') }}"></div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox" id="closeLightbox">×</span>
+        <img class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <!-- PROPOSAL / FINAL SECTION -->
+    <section class="final-section">
+        <div class="final-overlay"></div>
+        <div class="final-content">
+            <h1 class="final-title">One Last Thing…</h1>
+            <div class="proposal-letter" id="proposalLetter">
+                <p class="proposal-text" id="proposalText"></p>
+            </div>
+            <div class="proposal-buttons" id="proposalButtons" style="display:none;">
+                <button id="yesBtn" class="yes-btn">Yes 💖</button>
+                <button id="noBtn" class="no-btn">No</button>
+            </div>
+            <div class="proposal-result" id="proposalResult" style="display:none;">
+                <h2 class="glow-text result-text" id="resultText"></h2>
+                <div class="hearts-burst" id="heartsBurst"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GSAP -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+    <!-- PARTICLES -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
